@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="#090B10"
     android:orientation="vertical"
-    android:padding="20dp">
+    android:padding="16dp">
 
     <TextView
         android:id="@+id/tvHeader"
@@ -20,63 +20,76 @@
         android:id="@+id/tvZone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="ZONE: SCANNING"
+        android:layout_marginTop="6dp"
+        android:text="ZONE: 5000-UNIT LATTICE ACTIVE"
         android:textColor="#F8FAFC"
-        android:textSize="22sp"
+        android:textSize="19sp"
         android:textStyle="bold" />
 
     <TextView
         android:id="@+id/tvGuidance"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Rotate Wandow slowly to map directional field."
+        android:layout_marginTop="4dp"
+        android:text="Rotate Wandow to resonate 12→6 cymatic field."
         android:textColor="#E2E8F0"
-        android:textSize="18sp" />
+        android:textSize="14sp" />
+
+    <com.xfnyty.silentecho.CymaticLatticeView
+        android:id="@+id/cymaticView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:layout_weight="1" />
 
     <TextView
         android:id="@+id/tvVector"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
         android:background="#111827"
-        android:padding="12dp"
-        android:text="◀ LEFT   |   ▲ AHEAD 0° (North)   |   RIGHT ▶"
+        android:padding="10dp"
+        android:text="◀ LEFT  |  ▲ AHEAD 0° (North)  |  RIGHT ▶"
         android:textColor="#38BDF8"
-        android:textSize="15sp" />
+        android:textSize="14sp" />
 
     <TextView
         android:id="@+id/tvCymatic"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="8dp"
         android:background="#111827"
-        android:padding="12dp"
-        android:text="Cymatic Node: 7.83 Hz Baseline · Tilt: LEVEL (0°)"
+        android:padding="10dp"
+        android:text="Cymatic Node: 7.83 Hz Baseline - Tilt: LEVEL (0°)"
         android:textColor="#A7F3D0"
-        android:textSize="14sp" />
+        android:textSize="13sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="10dp"
         android:orientation="horizontal">
 
         <Button
             android:id="@+id/btnPulse"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
             android:layout_weight="1"
-            android:text="Cymatic Pulse" />
+            android:background="#0284C7"
+            android:text="RESONATE PULSE"
+            android:textColor="#F8FAFC"
+            android:textStyle="bold" />
 
         <Button
             android:id="@+id/btnLock"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="6dp"
             android:layout_weight="1"
-            android:text="Lock Vector: OFF" />
+            android:background="#1E293B"
+            android:text="LOCK VECTOR"
+            android:textColor="#7DD3FC"
+            android:textStyle="bold" />
     </LinearLayout>
-
 </LinearLayout>
