@@ -22,6 +22,7 @@ import kotlin.math.sqrt
 class MainActivity : Activity(), SensorEventListener {
 
     private lateinit var sensorManager: SensorManager
+    private lateinit var axiomEmitter: AxiomCortexEmitter
     private var allSensors: List<Sensor> = emptyList()
     private val activeTypes = HashSet<Int>()
 
@@ -61,6 +62,8 @@ class MainActivity : Activity(), SensorEventListener {
         btnPulse = findViewById(R.id.btnPulse)
         btnLock = findViewById(R.id.btnLock)
 
+        axiomEmitter = AxiomCortexEmitter(this)
+
         try {
             val json = JSONObject(assets.open("xfnyty_geometry_core.json").bufferedReader().use { it.readText() })
             cymaticView.configureCore(
@@ -71,13 +74,13 @@ class MainActivity : Activity(), SensorEventListener {
 
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         allSensors = sensorManager.getSensorList(Sensor.TYPE_ALL)
-        tvGuidance.text = "Sweep Wandow to map magnetic anomalies. Pulse re-zeros."
+        tvGuidance.text = "Dark Light & Axiom Cortex active. Sweep Wandow to emit tensors."
 
         btnPulse.setOnClickListener {
             baselineMagUt = currentMagUt
             pulseDecay = 1.0f
             triggerHaptic(45L)
-            tvGuidance.text = "Baseline locked at ${baselineMagUt.roundToInt()} µT. Sweeping field..."
+            tvGuidance.text = "Baseline locked at ${baselineMagUt.roundToInt()} µT. Axiom Cortex synced."
         }
 
         btnLock.setOnClickListener {
@@ -140,12 +143,27 @@ class MainActivity : Activity(), SensorEventListener {
             triggerHaptic(35L)
         }
 
+        axiomEmitter.ingestAndEmit(
+            azimuthDeg = currentAzimuth,
+            pitchDeg = currentPitch,
+            magUt = currentMagUt,
+            baselineUt = baselineMagUt,
+            deltaUt = deltaUt,
+            anomalyDeg = anomalyVectorDeg,
+            lux = currentLux,
+            sensorFlux = sensorFlux,
+            activeSensors = activeTypes.size,
+            totalSensors = allSensors.size,
+            lockedAzimuth = lockedAzimuth
+        )
+
         if (pulseDecay > 0f) pulseDecay = (pulseDecay - 0.04f).coerceAtLeast(0f)
         updateHud(deltaUt)
         cymaticView.updateRadar(
             currentAzimuth, sensorFlux, pulseDecay,
             currentMagUt, deltaUt, anomalyVectorDeg,
-            activeTypes.size, allSensors.size
+            activeTypes.size, allSensors.size,
+            axiomEmitter.packetCount, axiomEmitter.lastStateTag
         )
     }
 

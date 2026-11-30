@@ -29,6 +29,8 @@ class CymaticLatticeView @JvmOverloads constructor(
     private var totalSensors = 42
     private var triadTotal = 666
     private var harmonicTotal = 888
+    private var axiomPackets = 0L
+    private var axiomState = "HARMONIC_LOCK"
 
     private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#0B0F17") }
     private val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -55,6 +57,9 @@ class CymaticLatticeView @JvmOverloads constructor(
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.parseColor("#7DD3FC"); textSize = 25f; isFakeBoldText = true
     }
+    private val axiomPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#C084FC"); textSize = 22f; isFakeBoldText = true
+    }
 
     private val arcRect = RectF()
     private val hexPath = Path()
@@ -66,7 +71,8 @@ class CymaticLatticeView @JvmOverloads constructor(
     fun updateRadar(
         azimuth: Float, flux: Float, pulse: Float,
         uT: Float, delta: Float, vectorDeg: Float,
-        active: Int, total: Int
+        active: Int, total: Int,
+        packets: Long, state: String
     ) {
         azimuthDeg = azimuth
         resonanceFlux = flux.coerceIn(0.05f, 1.0f)
@@ -76,6 +82,8 @@ class CymaticLatticeView @JvmOverloads constructor(
         anomalyDeg = vectorDeg
         activeSensors = active
         totalSensors = if (total > 0) total else 42
+        axiomPackets = packets
+        axiomState = state
         invalidate()
     }
 
@@ -122,7 +130,6 @@ class CymaticLatticeView @JvmOverloads constructor(
         hexPath.close()
         canvas.drawPath(hexPath, hexPaint)
 
-        // Directional Magnetic Anomaly Node
         val anomRad = Math.toRadians((anomalyDeg - 90f).toDouble())
         val anomDist = outerR * (0.25f + (magDelta / 80f).coerceIn(0.05f, 0.62f))
         val ax = cx + (anomDist * cos(anomRad)).toFloat()
@@ -132,6 +139,7 @@ class CymaticLatticeView @JvmOverloads constructor(
         if (magDelta > 15f) canvas.drawCircle(ax, ay, nodeR + 8f, anomalyRingPaint)
 
         canvas.drawText("DARK LIGHT // 5000 LATTICE (12→6)", 24f, 38f, textPaint)
+        canvas.drawText("AXIOM CORTEX // 7.83 Hz | PKT #$axiomPackets [$axiomState]", 24f, 68f, axiomPaint)
         canvas.drawText(
             "MAG: ${magUt.roundToInt()} µT (Δ${magDelta.roundToInt()}) | SENSORS: $activeSensors/$totalSensors",
             24f, h - 22f, textPaint
