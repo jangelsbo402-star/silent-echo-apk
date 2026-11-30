@@ -13,8 +13,8 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
- with:
-   packages: platform-tools
+        with:
+          packages: platform-tools
       - name: Grant gradlew permission
         run: chmod +x gradlew || true
       - name: Build debug APK
